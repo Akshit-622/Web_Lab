@@ -1,15 +1,10 @@
-// =====================================================
-// GCET Jammu College Website - Beginner-Friendly JS
-// =====================================================
 
-// 1. Predefined Student Records (Array of Objects)
 let students = [
     { roll: "A11", password: "111", name: "Akshit Nargotra", branch: "CSE", semester: "3rd", marks: "74%", sgpa: "7.75", attendance: "92%" },
     { roll: "B22", password: "222", name: "Riya Gupta",      branch: "CSE", semester: "3rd", marks: "88%", sgpa: "8.65", attendance: "91%" },
     { roll: "C33", password: "333", name: "Kabir Singh",     branch: "IT",  semester: "3rd", marks: "79%", sgpa: "7.90", attendance: "89%" }
 ];
 
-// Run all features once the page loads
 window.addEventListener("DOMContentLoaded", function () {
     addBasicStyles();
     setupDarkMode();
@@ -21,9 +16,6 @@ window.addEventListener("DOMContentLoaded", function () {
     setupGallery();
 });
 
-// -----------------------------------------------------
-// 2. BASIC CSS FOR JS FEATURES
-// -----------------------------------------------------
 function addBasicStyles() {
     let style = document.createElement("style");
     style.textContent = `
@@ -63,9 +55,7 @@ function addBasicStyles() {
     document.head.appendChild(style);
 }
 
-// -----------------------------------------------------
-// 3. LIGHT / DARK MODE TOGGLE (localStorage)
-// -----------------------------------------------------
+
 function setupDarkMode() {
     let btn = document.createElement("button");
     btn.id = "themeBtn";
@@ -92,9 +82,7 @@ function setupDarkMode() {
     document.body.appendChild(btn);
 }
 
-// -----------------------------------------------------
-// 4. MOBILE NAVIGATION MENU
-// -----------------------------------------------------
+
 function setupMobileMenu() {
     let nav = document.querySelector("nav:not(.sidebar)");
     if (!nav) return;
@@ -117,9 +105,7 @@ function setupMobileMenu() {
     });
 }
 
-// -----------------------------------------------------
-// 5. HOMEPAGE: LIVE CLOCK, SHOW/HIDE INFO & CARD HOVER
-// -----------------------------------------------------
+
 function setupHomePage() {
     // Card hover animation on Home & Faculty pages
     let cards = document.querySelectorAll(".feature-card, .faculty-card");
@@ -147,7 +133,7 @@ function setupHomePage() {
     showTime();
     setInterval(showTime, 1000);
 
-    // Show / Hide college info button
+    
     if (about) {
         about.style.height = "auto";
         let extraText = document.createElement("p");
@@ -173,9 +159,7 @@ function setupHomePage() {
     }
 }
 
-// -----------------------------------------------------
-// 6. STUDENT LOGIN SYSTEM (sessionStorage)
-// -----------------------------------------------------
+
 function setupLoginPage() {
     let loginBox = document.querySelector(".Login_form");
     if (!loginBox) return;
@@ -184,14 +168,14 @@ function setupLoginPage() {
     let userInput = document.getElementById("email");
     let loginBtn = loginBox.querySelector('input[type="submit"], button');
 
-    // Change Email input to Ref Name input
+  
     userInput.type = "text";
     userInput.placeholder = "Ref Name (A11, B22, C33)";
     if (userInput.previousSibling) {
         userInput.previousSibling.textContent = "Ref Name: ";
     }
 
-    // Use normal button click instead of HTML form action
+   
     form.removeAttribute("action");
     form.noValidate = true;
     form.onsubmit = validateLogin;
@@ -222,7 +206,7 @@ function checkLogin() {
         return;
     }
 
-    // Check matching student using a simple for loop
+    
     let foundStudent = null;
     for (let i = 0; i < students.length; i++) {
         if (students[i].roll === ref && students[i].password === pass) {
@@ -245,14 +229,12 @@ function validateLogin() {
     return false;
 }
 
-// -----------------------------------------------------
-// 7. STUDENT PORTAL & MARKS CALCULATOR (dashboard.html)
-// -----------------------------------------------------
+
 function setupDashboard() {
     let infoBox = document.querySelector(".info");
     if (!infoBox) return;
 
-    // Redirect to login if no student session exists
+    
     let savedData = sessionStorage.getItem("loggedInStudent");
     if (!savedData) {
         alert("Please log in first.");
@@ -260,7 +242,6 @@ function setupDashboard() {
         return;
     }
 
-    // Keep sidebar options visible, but do nothing when clicked
     let sidebarLinks = document.querySelectorAll('.sidebar a[href="#"]');
     for (let i = 0; i < sidebarLinks.length; i++) {
         sidebarLinks[i].addEventListener("click", function (event) {
@@ -280,7 +261,6 @@ function setupDashboard() {
         details.style.width = "100%";
     }
 
-    // Display logged-in student details
     infoBox.innerHTML =
         "<h2>Welcome, " + student.name + "!</h2>" +
         "<div>Ref Name: " + student.roll + "</div>" +
@@ -293,7 +273,7 @@ function setupDashboard() {
         cards[2].textContent = student.attendance;
     }
 
-    // Marks Calculator directly on the main Profile page
+    
     let calcBox = document.createElement("section");
     calcBox.className = "calc-box";
     calcBox.innerHTML = `
@@ -357,9 +337,7 @@ function confirmLogout() {
     return false;
 }
 
-// -----------------------------------------------------
-// 8. ADMISSION FORM VALIDATION (NO REGEX) & RESET
-// -----------------------------------------------------
+
 function setupAdmissionForm() {
     let form = document.querySelector(".form_container");
     if (!form) return;
@@ -408,7 +386,6 @@ function setupAdmissionForm() {
             return;
         }
 
-        // Basic email validation without regex
         let atPos = email.indexOf("@");
         let dotPos = email.lastIndexOf(".");
         if (atPos < 1 || dotPos < atPos + 2 || dotPos === email.length - 1 || email.includes(" ")) {
@@ -440,9 +417,7 @@ function setupAdmissionForm() {
     });
 }
 
-// -----------------------------------------------------
-// 9. PHOTO GALLERY POPUP (LIGHTBOX)
-// -----------------------------------------------------
+
 function setupGallery() {
     let images = document.querySelectorAll(".gallery img");
     if (images.length === 0) return;
