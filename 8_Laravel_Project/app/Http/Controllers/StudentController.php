@@ -6,7 +6,7 @@ class StudentController extends Controller
 {
     public function index()
     {
-        $name = 'Rahul Sharma';
+        $name = 'XYZ';
         return view('student', compact('name'));
     }
 }
